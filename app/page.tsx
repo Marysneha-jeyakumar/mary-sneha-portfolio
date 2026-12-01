@@ -1,16 +1,18 @@
 import Image from "next/image";
-import Link from "next/link";
-import { FiArrowRight, FiMapPin } from "react-icons/fi";
-import BuildFlow from "@/components/home/BuildFlow";
+import { FiArrowRight, FiDownload, FiMapPin } from "react-icons/fi";
+import {
+  ApproachSection,
+  EducationSection,
+  ExperienceSection,
+  JourneySection,
+  WhatIBuild,
+} from "@/components/home/HomeSections";
 import LegacyHashRedirect from "@/components/home/LegacyHashRedirect";
-import ProductCard from "@/components/projects/ProductCard";
-import { Accent, Badge, Button, Eyebrow, PageHeader, Reveal } from "@/components/ui";
+import { Accent, Badge, Button, CtaBand, ctaPrimaryClasses, Eyebrow, Reveal } from "@/components/ui";
 import { certificationItems } from "@/data/education";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { skillCategories, technologyCount } from "@/data/skills";
-
-const whatIBuildTags = ["Python", "SQL", "Machine Learning", "React", "Data Pipelines"];
 
 const stats = [
   { value: projects.length, label: "Case-study projects" },
@@ -69,7 +71,7 @@ export default function HomePage() {
             aria-hidden="true"
             className="absolute -right-4 -top-6 bottom-10 left-16 rounded-[28px] bg-rose/45 [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]"
           />
-          <div className="relative overflow-hidden rounded-[28px] border-[6px] border-paper bg-beige shadow-[0_30px_60px_-30px_rgba(20,33,61,0.45)]">
+          <div className="relative overflow-hidden rounded-[28px] border-[6px] border-paper bg-beige shadow-[0_30px_60px_-30px_rgba(20,42,67,0.45)]">
             <Image
               src="/images/profile/profile.jpeg"
               alt={`${siteConfig.name}, portrait`}
@@ -95,98 +97,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== What I build ===== */}
-      <section
-        id="build"
-        className="container-page grid items-center gap-10 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14"
-      >
-        <Reveal>
-          <PageHeader
-            level="h2"
-            eyebrow="What I Build"
-            title={
-              <>
-                Useful <Accent>AI/Data</Accent> products, end to end
-              </>
-            }
-            intro={
-              <>
-                <p>
-                  I build end-to-end AI and data products that turn raw data into
-                  practical, deployable solutions. My work combines data
-                  pipelines, analytics, machine learning, APIs, and software
-                  engineering to take ideas from experimentation to production.
-                </p>
-                <p className="mt-4 text-ink-muted">
-                  I focus on clean architecture, reliable workflows, measurable
-                  results, and clear case-study documentation that explains both
-                  what I built and why I made each technical decision.
-                </p>
-              </>
-            }
-          />
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Core technologies">
-            {whatIBuildTags.map((tag) => (
-              <li key={tag}>
-                <Badge>{tag}</Badge>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <BuildFlow />
-        </Reveal>
-      </section>
-
-      {/* ===== Products preview ===== */}
-      <section className="container-page py-16">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-serif text-4xl font-medium text-navy sm:text-[2.7rem]">
-              Selected <Accent>Products</Accent>
-            </h2>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 font-medium text-burgundy hover:text-burgundy-dark"
-            >
-              View All Projects <FiArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
-              <ProductCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </Reveal>
-      </section>
+      <WhatIBuild />
+      <JourneySection />
+      <ExperienceSection />
+      <EducationSection />
+      <ApproachSection />
 
       {/* ===== Call to action ===== */}
       <section className="container-page pt-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[28px] bg-navy px-6 py-12 text-center sm:px-12">
-            <div
-              aria-hidden="true"
-              className="absolute -right-24 -top-24 h-72 w-72 rotate-12 rounded-[48px] border border-white/10"
-            />
-            <h2 className="relative font-serif text-3xl font-medium text-white sm:text-5xl">
-              Let&apos;s build something <em className="italic text-rose">impactful</em>
-            </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-white/80">
-              Have a project, opportunity, or collaboration in mind? Let&apos;s
-              connect and discuss how I can contribute through software, data,
-              and AI.
-            </p>
-            <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href="/contact" className="bg-white !text-navy hover:!bg-cream">
-                Contact Me <FiArrowRight aria-hidden="true" />
-              </Button>
-              <Button href={siteConfig.resume} variant="inverse" newTab>
-                Download Resume
-              </Button>
-            </div>
-          </div>
+          <CtaBand
+            title={
+              <>
+                Let&apos;s build something <em className="italic text-rose">impactful</em>
+              </>
+            }
+            text="Have a project, opportunity, or collaboration in mind? Let's connect and discuss how I can contribute through software, data, and AI."
+          >
+            <Button href="/projects" className={ctaPrimaryClasses}>
+              Explore My Projects <FiArrowRight aria-hidden="true" />
+            </Button>
+            <Button href="/contact" variant="inverse">
+              Get in Touch
+            </Button>
+            <Button href={siteConfig.resume} variant="inverse" newTab>
+              <FiDownload aria-hidden="true" /> Download Resume
+            </Button>
+          </CtaBand>
         </Reveal>
       </section>
     </>

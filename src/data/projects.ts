@@ -1,7 +1,9 @@
 import type { Project } from "@/types/portfolio";
 
-// NOTE: `problem` lines are drafted only from each project's existing
-// description — please review and adjust the wording.
+// NOTE: `problem`, `summary`, `architecture` and `implementation` are derived
+// only from each project's existing description and tech stack — please review.
+// `challenges`, `results` and `futureImprovements` are intentionally empty:
+// add them when written; the case-study page shows them only when present.
 // `caseStudyUrl` / `githubUrl` stay empty until real links exist; the UI
 // hides those links while they are empty.
 export const projects: Project[] = [
@@ -10,6 +12,9 @@ export const projects: Project[] = [
     title: "End-to-End Fraud Detection System",
     shortTitle: "Fraud Detection",
     category: "Machine Learning / MLOps Foundation",
+    tags: ["AI / ML", "Data Science"],
+    summary:
+      "Classical ML pipeline that detects fraud in imbalanced transaction data, with SHAP explainability.",
     description:
       "Built a classical machine learning fraud detection pipeline covering EDA, preprocessing, feature engineering, imbalance handling, model training, evaluation, threshold tuning, and SHAP explainability.",
     problem:
@@ -25,6 +30,20 @@ export const projects: Project[] = [
       "imbalanced-learn",
       "Matplotlib",
     ],
+    architecture: [
+      { layer: "Data preparation", technologies: ["Python", "Pandas"] },
+      { layer: "Modelling", technologies: ["Scikit-learn", "XGBoost", "CatBoost", "imbalanced-learn"] },
+      { layer: "Explainability", technologies: ["SHAP"] },
+      { layer: "Analysis & visualisation", technologies: ["Matplotlib"] },
+    ],
+    implementation: [
+      "Exploratory data analysis",
+      "Preprocessing and feature engineering",
+      "Class-imbalance handling",
+      "Model training and evaluation",
+      "Decision-threshold tuning",
+      "SHAP explainability",
+    ],
     caseStudyUrl: "",
     githubUrl: "",
   },
@@ -33,6 +52,9 @@ export const projects: Project[] = [
     title: "SugarSense: Diabetes Risk Estimation API",
     shortTitle: "SugarSense",
     category: "ML / Data Science / Backend API",
+    tags: ["AI / ML", "Data Science", "Full Stack"],
+    summary:
+      "Explainable ML API that estimates diabetes risk with calibrated probabilities and downloadable reports.",
     description:
       "Built an explainable machine learning API for diabetes risk estimation using preprocessing, model evaluation, probability calibration, SHAP explanations, FastAPI integration, and downloadable reports.",
     problem:
@@ -54,6 +76,20 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Recharts",
     ],
+    architecture: [
+      { layer: "Data & model", technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Random Forest", "SHAP"] },
+      { layer: "API", technologies: ["FastAPI", "Pydantic", "JWT Authentication"] },
+      { layer: "Storage", technologies: ["SQLAlchemy", "SQLite"] },
+      { layer: "Interface", technologies: ["React", "Tailwind CSS", "Recharts"] },
+    ],
+    implementation: [
+      "Data preprocessing",
+      "Model evaluation",
+      "Probability calibration",
+      "SHAP explanations",
+      "FastAPI integration",
+      "Downloadable reports",
+    ],
     caseStudyUrl: "",
     githubUrl: "",
   },
@@ -62,6 +98,9 @@ export const projects: Project[] = [
     title: "AI Resume Analyzer",
     shortTitle: "Resume Analyzer",
     category: "Full-Stack AI / NLP Application",
+    tags: ["AI / ML", "Full Stack"],
+    summary:
+      "Full-stack AI platform that compares resumes with job descriptions and returns structured feedback.",
     description:
       "Built an AI-powered resume analysis platform that compares resumes with job descriptions and generates structured feedback including match score, skills analysis, weak sections, and improvement suggestions.",
     problem:
@@ -81,6 +120,21 @@ export const projects: Project[] = [
       "mammoth",
       "Next.js API Routes",
       "Vercel",
+    ],
+    architecture: [
+      { layer: "Interface", technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+      { layer: "API & validation", technologies: ["Next.js API Routes", "Zod"] },
+      { layer: "Document parsing", technologies: ["pdf-parse", "mammoth"] },
+      { layer: "AI analysis", technologies: ["OpenAI API"] },
+      { layer: "Data & auth", technologies: ["Supabase", "PostgreSQL", "Supabase Auth"] },
+      { layer: "Hosting", technologies: ["Vercel"] },
+    ],
+    implementation: [
+      "Resume and job-description comparison",
+      "Match score",
+      "Skills analysis",
+      "Weak-section detection",
+      "Improvement suggestions",
     ],
     caseStudyUrl: "",
     githubUrl: "",

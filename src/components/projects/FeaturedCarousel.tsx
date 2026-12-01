@@ -77,7 +77,7 @@ export default function FeaturedCarousel({ projects }: { projects: Project[] }) 
         </AnimatePresence>
 
         <div className="mt-8 flex items-center gap-4">
-          <Button href={`/case-studies#${project.slug}`}>
+          <Button href={`/projects/${project.slug}`}>
             Explore Project <FiArrowRight aria-hidden="true" />
           </Button>
 
@@ -144,8 +144,8 @@ export default function FeaturedCarousel({ projects }: { projects: Project[] }) 
                 style={{ zIndex: 10 - distance }}
                 className={`absolute left-[17%] top-0 flex h-[300px] w-[66%] flex-col overflow-hidden rounded-[24px] border bg-paper text-left sm:left-[20%] sm:h-[380px] sm:w-[60%] ${
                   isActive
-                    ? "cursor-grab border-rose shadow-[0_30px_60px_-28px_rgba(20,33,61,0.55)] active:cursor-grabbing"
-                    : "cursor-pointer border-line shadow-[0_18px_40px_-26px_rgba(20,33,61,0.5)]"
+                    ? "cursor-grab border-rose shadow-[0_30px_60px_-28px_rgba(20,42,67,0.55)] active:cursor-grabbing"
+                    : "cursor-pointer border-line shadow-[0_18px_40px_-26px_rgba(20,42,67,0.5)]"
                 }`}
               >
                 <div className="relative h-[58%] w-full shrink-0 overflow-hidden bg-navy">

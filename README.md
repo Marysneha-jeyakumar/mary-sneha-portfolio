@@ -16,16 +16,19 @@ The goal of this project is to create a professional online presence for interns
 
 ## Features
 
-* Seven routed pages: Home, Projects, Technology, Case Studies, Journey, About, Contact
-* Light editorial theme: vanilla cream, midnight navy, and burgundy accents
-* Featured-project carousel with layered cards, swipe and keyboard controls
-* Connected technology cards with a slow, pausable loop
-* Asymmetric case-study grid (problem, solution, technologies)
-* Horizontal pinned-card journey timeline
+* Four main pages: Home, Technology, Projects, Contact
+* A case-study page for every project (`/projects/[slug]`)
+* Light editorial theme: vanilla cream, midnight navy, burgundy and soft blue grey
+* Home: introduction, what I build, horizontal pinned-card journey, education,
+  certifications, and how I work
+* Technology: connected technology cards with a slow, pausable loop, six
+  technology categories, and a development workflow
+* Projects: featured-project carousel, filterable product catalogue
 * Contact form integration using Formspree
 * Resume and certificate downloads
 * Reduced-motion support, visible keyboard focus, skip link
 * SEO metadata per page, sitemap, robots file, and Open Graph image
+* Redirects from the old /about, /journey and /case-studies URLs
 * Vercel deployment with GitHub integration
 
 ## Tech Stack
@@ -52,45 +55,50 @@ The goal of this project is to create a professional online presence for interns
 ## Project Structure
 
 ```txt
-app/                       Routes (App Router)
-├── layout.tsx             Fonts, metadata, navbar, footer
-├── template.tsx           Page entrance transition (CSS)
-├── globals.css            Design tokens (@theme) and base styles
-├── page.tsx               01 Home
-├── projects/page.tsx      02 Projects / Products
-├── technology/page.tsx    03 Technology
-├── case-studies/page.tsx  04 Case Studies
-├── journey/page.tsx       05 Journey
-├── about/page.tsx         06 About
-├── contact/page.tsx       07 Contact
+app/                         Routes (App Router)
+├── layout.tsx               Fonts, metadata, navbar, footer
+├── template.tsx             Page entrance transition (CSS)
+├── globals.css              Design tokens (@theme) and base styles
+├── page.tsx                 Home
+├── technology/page.tsx      Technology
+├── projects/page.tsx        Projects (featured carousel + catalogue)
+├── projects/[slug]/page.tsx Case study for each project
+├── contact/page.tsx         Contact
+├── not-found.tsx
 ├── robots.ts
 └── sitemap.ts
 
 src/
 ├── components/
-│   ├── layout/            Navbar, Footer, Logo
-│   ├── ui/                Button, Card, Badge, IconBox, PageHeader, Reveal
-│   ├── home/              BuildFlow, LegacyHashRedirect
-│   ├── projects/          FeaturedCarousel, ProductCard
-│   ├── technology/        TechChain
-│   ├── case-studies/      CaseStudyCard
-│   ├── journey/           PinnedTimeline
-│   └── contact/           ContactForm
-├── data/                  site, projects, skills, education, journey, contact, …
+│   ├── layout/              Navbar, Footer, Logo
+│   ├── ui/                  Button, Card, Badge, IconBox, PageHeader,
+│   │                        SectionHeading, CtaBand, Reveal
+│   ├── home/                HomeSections, LegacyHashRedirect
+│   ├── journey/             PinnedTimeline
+│   ├── technology/          TechChain, DevWorkflow
+│   ├── projects/            FeaturedCarousel, ProjectCatalogue, ProductCard
+│   └── contact/             ContactForm
+├── data/                    site, projects, skills, education, experience,
+│                            journey, buildAreas, principles, contact, techTags
 └── types/portfolio.ts
 ```
 
 All colours are defined once as tokens in `app/globals.css` and used through
 Tailwind utilities such as `bg-cream`, `text-navy` and `bg-burgundy`.
 
+### Adding content
+
+* **Projects:** add an entry to `src/data/projects.ts`. Its case-study page and
+  sitemap entry are generated automatically. Optional `challenges`, `results`
+  and `futureImprovements` sections appear only when filled in.
+* **Work experience:** add entries to `src/data/experience.ts`; the section
+  appears on the Home page automatically.
+
 ## Pages
 
 * Home
-* Projects
 * Technology
-* Case Studies
-* Journey
-* About
+* Projects (with a case study per project)
 * Contact
 
 ## Selected Projects

@@ -1,10 +1,12 @@
 import type { SkillCategory } from "@/types/portfolio";
 
-// Five technology areas. Every skill from the previous six categories is kept;
-// the former "Programming" languages now sit with the area they are used in.
+// Six technology areas. Every technology here already appears in the
+// portfolio — either in the original skills list or in a project's stack.
+// No proficiency levels are claimed.
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
+    title: "Frontend Development",
+    shortTitle: "Frontend",
     icon: "react",
     description:
       "Technologies I use to build responsive and user-friendly interfaces.",
@@ -13,34 +15,48 @@ export const skillCategories: SkillCategory[] = [
     tone: "slate",
   },
   {
-    title: "Data & AI",
-    icon: "python",
-    description:
-      "Languages, libraries, and concepts I use for data science and machine learning work.",
-    skills: ["Python", "SQL", "Pandas", "NumPy", "Scikit-learn", "Matplotlib"],
-    highlights: ["Python", "Pandas", "Scikit-learn"],
-    tone: "gold",
-  },
-  {
-    title: "Backend",
-    icon: "code",
+    title: "Backend Engineering",
+    shortTitle: "Backend",
+    icon: "fastapi",
     description:
       "Tools and frameworks I use to build APIs and backend services.",
-    skills: ["FastAPI", "Node.js", "Spring Boot", "REST APIs"],
+    skills: ["FastAPI", "Node.js", "Spring Boot", "REST APIs", "Pydantic", "JWT Authentication"],
     highlights: ["FastAPI", "Node.js", "Spring Boot"],
     tone: "rose",
   },
   {
-    title: "Databases",
-    icon: "database",
+    title: "AI & Machine Learning",
+    shortTitle: "AI & ML",
+    icon: "brain",
     description:
-      "Databases and storage tools I use in software and data projects.",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"],
-    highlights: ["PostgreSQL", "MongoDB", "MySQL"],
+      "Libraries I use to train, evaluate, and explain models, and to add AI to applications.",
+    skills: ["Scikit-learn", "XGBoost", "CatBoost", "imbalanced-learn", "SHAP", "OpenAI API"],
+    highlights: ["Scikit-learn", "XGBoost", "SHAP"],
+    tone: "gold",
+  },
+  {
+    title: "Data Science & Analytics",
+    shortTitle: "Data",
+    icon: "python",
+    description:
+      "Languages and libraries I use to explore, analyse, and visualise data.",
+    skills: ["Python", "SQL", "Pandas", "NumPy", "Matplotlib"],
+    highlights: ["Python", "Pandas", "SQL"],
     tone: "slate",
   },
   {
-    title: "DevOps & Cloud",
+    title: "Databases",
+    shortTitle: "Databases",
+    icon: "database",
+    description:
+      "Databases and storage tools I use in software and data projects.",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "SQLite"],
+    highlights: ["PostgreSQL", "MongoDB", "MySQL"],
+    tone: "rose",
+  },
+  {
+    title: "Cloud & DevOps",
+    shortTitle: "DevOps",
     icon: "docker",
     description:
       "Tools I use for development, deployment, version control, and workflows.",

@@ -8,29 +8,29 @@
    ========================================================= */
 @theme {
   /* Surfaces */
-  --color-cream: #fbf7f0; /* page background (vanilla cream) */
-  --color-paper: #fffdf9; /* card surface */
+  --color-cream: #f9f5ef; /* primary background (vanilla cream) */
+  --color-paper: #fffcf8; /* card background (warm white) */
   --color-beige: #f3ece0; /* soft beige section / card variant */
-  --color-mist: #e6ebf1; /* light blue-grey card variant */
-  --color-mist-deep: #d5dde7;
+  --color-mist: #dce5eb; /* secondary background (soft blue grey) */
+  --color-mist-deep: #c8d4dc;
 
   /* Text */
-  --color-navy: #14213d; /* primary text, dark panels */
-  --color-navy-deep: #0f1a31;
-  --color-ink: #4a5468; /* body text  (7.1:1 on cream) */
-  --color-ink-muted: #5e6573; /* secondary text (5.5:1 on cream) */
+  --color-navy: #142a43; /* primary text (midnight navy), dark panels */
+  --color-navy-deep: #0e1f33;
+  --color-ink: #4a5468; /* body text (7:1 on cream) */
+  --color-ink-muted: #687386; /* secondary text (muted slate) — 4.4:1 on cream, use for small labels only on paper/cream */
 
   /* Accent */
-  --color-burgundy: #7a1e2e; /* buttons, active nav, highlights (9.5:1 on cream) */
-  --color-burgundy-dark: #5e1622;
-  --color-burgundy-soft: #f3e3e5;
+  --color-burgundy: #800020; /* main accent (9.9:1 on cream) */
+  --color-burgundy-dark: #600018;
+  --color-burgundy-soft: #f4e1e4;
   --color-rose: #d9a3ab; /* decorative borders only */
   --color-gold: #d8b46e; /* decorative borders only */
   --color-slate: #9fb1c4; /* decorative borders only */
 
   /* Borders */
-  --color-line: #e3dacb;
-  --color-line-strong: #c9bba5;
+  --color-line: #e5d9cb; /* borders (beige) */
+  --color-line-strong: #cdbca8;
 
   /* Status */
   --color-success: #2f6b3a;
@@ -135,8 +135,8 @@ article[id] {
 .paper-bg {
   background-color: var(--color-cream);
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(243, 227, 229, 0.55), transparent 32%),
-    radial-gradient(circle at 92% 14%, rgba(230, 235, 241, 0.7), transparent 30%);
+    radial-gradient(circle at 12% 8%, rgba(244, 225, 228, 0.5), transparent 32%),
+    radial-gradient(circle at 92% 14%, rgba(220, 229, 235, 0.6), transparent 30%);
 }
 
 .page-enter {
