@@ -3,6 +3,7 @@ import DevWorkflow from "@/components/technology/DevWorkflow";
 import TechChain from "@/components/technology/TechChain";
 import { Accent, Badge, Card, IconBox, PageHeader, Reveal, SectionHeading } from "@/components/ui";
 import { skillCategories } from "@/data/skills";
+import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
 export const metadata: Metadata = {
   title: "Technology",
@@ -132,6 +133,8 @@ export default function TechnologyPage() {
           </div>
         </Reveal>
       </section>
+
+      <NextPageNavigation current="/technology" />
     </>
   );
 }

@@ -13,6 +13,7 @@ import { certificationItems } from "@/data/education";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { skillCategories, technologyCount } from "@/data/skills";
+import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
 const stats = [
   { value: projects.length, label: "Case-study projects" },
@@ -126,6 +127,8 @@ export default function HomePage() {
           </CtaBand>
         </Reveal>
       </section>
+
+      <NextPageNavigation current="/" />
     </>
   );
 }

@@ -4,6 +4,7 @@ import FeaturedCarousel from "@/components/projects/FeaturedCarousel";
 import ProjectCatalogue from "@/components/projects/ProjectCatalogue";
 import { Accent, Button, CtaBand, ctaPrimaryClasses, Reveal, SectionHeading } from "@/components/ui";
 import { projects } from "@/data/projects";
+import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -63,6 +64,8 @@ export default function ProjectsPage() {
           </CtaBand>
         </Reveal>
       </section>
+
+      <NextPageNavigation current="/projects" />
     </>
   );
 }
