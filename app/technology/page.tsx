@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import DevWorkflow from "@/components/technology/DevWorkflow";
 import TechChain from "@/components/technology/TechChain";
-import { Accent, Badge, Card, IconBox, PageHeader, Reveal, SectionHeading } from "@/components/ui";
+import { FiArrowRight } from "react-icons/fi";
+import {
+  Accent,
+  Badge,
+  Button,
+  Card,
+  CtaBand,
+  ctaPrimaryClasses,
+  IconBox,
+  PageHeader,
+  Reveal,
+  SectionHeading,
+} from "@/components/ui";
 import { skillCategories } from "@/data/skills";
 import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
@@ -131,6 +143,24 @@ export default function TechnologyPage() {
           <div className="mt-10">
             <DevWorkflow />
           </div>
+        </Reveal>
+      </section>
+
+      {/* ===== Call to action ===== */}
+      <section className="container-page pt-10">
+        <Reveal>
+          <CtaBand
+            title={
+              <>
+                Ready to See What I <em className="italic text-rose">Build</em>?
+              </>
+            }
+            text="Explore the projects and practical solutions I've developed using these technologies."
+          >
+            <Button href="/projects" className={ctaPrimaryClasses}>
+              Explore My Projects <FiArrowRight aria-hidden="true" />
+            </Button>
+          </CtaBand>
         </Reveal>
       </section>
 
