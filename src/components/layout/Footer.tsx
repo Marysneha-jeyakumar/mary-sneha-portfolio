@@ -25,12 +25,12 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer navigation">
-          <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm sm:flex sm:flex-wrap sm:gap-x-8 md:flex-nowrap md:justify-end">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-white/80 transition-colors hover:text-white"
+                  className="whitespace-nowrap text-white/80 transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>

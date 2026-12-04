@@ -19,7 +19,7 @@ function Pin({ color }: { color: string }) {
   return (
     <span aria-hidden="true" className="absolute -top-4 left-1/2 z-10 -translate-x-1/2">
       <span
-        className={`block h-7 w-7 rounded-full ${color} shadow-[inset_-3px_-4px_0_rgba(0,0,0,0.18),0_4px_6px_rgba(20,33,61,0.35)]`}
+        className={`block h-7 w-7 rounded-full ${color} shadow-[inset_-3px_-4px_0_rgba(0,0,0,0.18),0_4px_6px_rgba(20,42,67,0.35)]`}
       />
       <span className="mx-auto block h-2 w-[3px] rounded-b bg-navy/40" />
     </span>
@@ -55,7 +55,7 @@ export default function PinnedTimeline({ items }: { items: JourneyItem[] }) {
           >
             <article
               tabIndex={0}
-              className={`group relative h-full rounded-[22px] border border-line bg-paper p-3 shadow-[0_14px_30px_-18px_rgba(20,33,61,0.45)] outline-none transition duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:rotate-0 hover:shadow-[0_26px_44px_-20px_rgba(20,33,61,0.5)] focus-visible:z-20 focus-visible:-translate-y-2 focus-visible:rotate-0 focus-visible:ring-2 focus-visible:ring-burgundy motion-reduce:rotate-0 ${tilts[index % tilts.length]}`}
+              className={`group relative h-full rounded-[22px] border border-line bg-paper p-3 shadow-[0_14px_30px_-18px_rgba(20,42,67,0.45)] outline-none transition duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:rotate-0 hover:shadow-[0_26px_44px_-20px_rgba(20,42,67,0.5)] focus-visible:z-20 focus-visible:-translate-y-2 focus-visible:rotate-0 focus-visible:ring-2 focus-visible:ring-burgundy motion-reduce:rotate-0 ${tilts[index % tilts.length]}`}
             >
               <Pin color={pinColors[index % pinColors.length]} />
 
@@ -66,9 +66,9 @@ export default function PinnedTimeline({ items }: { items: JourneyItem[] }) {
                 <p className="mt-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
                   {item.label}
                 </p>
-                <h2 className="mt-1 font-serif text-xl font-medium leading-snug text-navy">
+                <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-navy">
                   {item.title}
-                </h2>
+                </h3>
                 <p className="mt-2 text-sm leading-6 text-ink">{item.description}</p>
 
                 {item.link ? (

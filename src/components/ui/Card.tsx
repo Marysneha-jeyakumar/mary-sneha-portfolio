@@ -31,9 +31,9 @@ export default function Card({
   return (
     <Tag
       id={id}
-      className={`rounded-[var(--radius-card)] border shadow-[0_1px_2px_rgba(20,33,61,0.04),0_8px_24px_-12px_rgba(20,33,61,0.12)] ${cardToneClasses[tone]} ${
+      className={`rounded-[var(--radius-card)] border shadow-[0_1px_2px_rgba(20,42,67,0.04),0_8px_24px_-12px_rgba(20,42,67,0.12)] ${cardToneClasses[tone]} ${
         interactive
-          ? "transition duration-300 hover:-translate-y-1 hover:border-rose hover:shadow-[0_18px_40px_-18px_rgba(20,33,61,0.28)]"
+          ? "transition duration-300 hover:-translate-y-1 hover:border-rose hover:shadow-[0_18px_40px_-18px_rgba(20,42,67,0.28)]"
           : ""
       } ${className}`}
     >

@@ -2,6 +2,8 @@ import type { IconName } from "@/components/ui/IconBox";
 
 export type SkillCategory = {
   title: string;
+  /** Short label for the connected technology cards and anchors. */
+  shortTitle: string;
   icon: IconName;
   description: string;
   skills: string[];
@@ -29,17 +31,37 @@ export type StudyArea = {
   description: string;
 };
 
+export const projectFilters = ["AI / ML", "Full Stack", "Data Science", "IoT", "Automation"] as const;
+export type ProjectFilter = (typeof projectFilters)[number];
+
+export type ArchitectureLayer = {
+  layer: string;
+  technologies: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
   /** Short display name for compact cards. */
   shortTitle: string;
   category: string;
+  /** Filter groups this project belongs to. */
+  tags: ProjectFilter[];
+  /** One or two lines for compact catalogue cards. */
+  summary: string;
   description: string;
-  /** One-line problem statement shown on the Case Studies page. */
+  /** Problem statement shown on the case-study page. */
   problem: string;
   image: string;
   techStack: string[];
+  /** The project's stack grouped by layer (no assumptions beyond the stack). */
+  architecture: ArchitectureLayer[];
+  /** Implementation steps / features taken from the project description. */
+  implementation: string[];
+  /** Optional case-study sections — leave empty until written. */
+  challenges?: string[];
+  results?: string[];
+  futureImprovements?: string[];
   /** Leave empty until a real URL exists — links are hidden when empty. */
   caseStudyUrl: string;
   githubUrl: string;
@@ -83,4 +105,13 @@ export type JourneyItem = {
   icon: IconName;
   tone: "beige" | "mist" | "rose" | "paper";
   link?: { label: string; href: string };
+};
+
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
 };

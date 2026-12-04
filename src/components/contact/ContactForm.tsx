@@ -7,7 +7,7 @@ import { Button } from "@/components/ui";
 const formId = process.env.NEXT_PUBLIC_FORMSPREE_ID || "";
 
 const fieldClasses =
-  "w-full rounded-xl border border-ink-muted/70 bg-paper px-4 text-navy shadow-[inset_0_1px_2px_rgba(20,33,61,0.05)] transition-colors placeholder:text-ink-muted/90 hover:border-navy/70 focus:border-burgundy focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy";
+  "w-full rounded-xl border border-ink-muted/70 bg-paper px-4 text-navy shadow-[inset_0_1px_2px_rgba(20,42,67,0.05)] transition-colors placeholder:text-ink-muted/90 hover:border-navy/70 focus:border-burgundy focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy";
 
 const labelClasses = "mb-2 block text-sm font-medium text-navy";
 

@@ -24,7 +24,7 @@ import {
   FiTool,
   FiUser,
 } from "react-icons/fi";
-import { LuGraduationCap, LuRocket } from "react-icons/lu";
+import { LuGraduationCap, LuLightbulb, LuRocket } from "react-icons/lu";
 import { PiCertificate } from "react-icons/pi";
 import { SiDocker, SiFastapi, SiPostgresql, SiPython, SiReact } from "react-icons/si";
 import { TbCloudCog, TbNetwork, TbPuzzle } from "react-icons/tb";
@@ -57,6 +57,7 @@ export const iconMap = {
   book: FiBookOpen,
   briefcase: FiBriefcase,
   target: FiTarget,
+  bulb: LuLightbulb,
   rocket: LuRocket,
   graduation: LuGraduationCap,
   award: FiAward,

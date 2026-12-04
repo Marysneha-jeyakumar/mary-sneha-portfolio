@@ -11,12 +11,12 @@ const toneClasses: Record<SkillCategory["tone"], string> = {
 function ChainCard({ category }: { category: SkillCategory }) {
   return (
     <div
-      className={`rounded-[30px] border-[7px] bg-gradient-to-b to-transparent p-1 shadow-[0_18px_36px_-22px_rgba(20,33,61,0.45)] ${toneClasses[category.tone]}`}
+      className={`rounded-[30px] border-[7px] bg-gradient-to-b to-transparent p-1 shadow-[0_18px_36px_-22px_rgba(20,42,67,0.45)] ${toneClasses[category.tone]}`}
     >
       <div className="flex h-[176px] w-[196px] flex-col items-center justify-center gap-3 rounded-[22px] bg-paper px-4 text-center sm:h-[190px] sm:w-[214px]">
         <Icon icon={category.icon} className="text-[2.6rem] text-navy" />
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-burgundy">
-          {category.title}
+          {category.shortTitle}
         </p>
         <p className="text-[0.98rem] font-semibold leading-snug text-navy">
           {category.highlights.join(" · ")}

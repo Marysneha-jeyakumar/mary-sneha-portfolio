@@ -1,5 +1,9 @@
 export const siteConfig = {
   name: "Mary Sneha",
+  fullName: "Mary Sneha Jeyakumar",
+  /** Headline shown above the Home hero heading. */
+  headline: "AI Engineer & Product Builder",
+  tagline: "Think. Engineer. Build. Deploy.",
   monogram: "MS",
   title: "Mary Sneha | AI & Data Science Portfolio",
   description:
@@ -31,10 +35,7 @@ export const siteConfig = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
   { label: "Technology", href: "/technology" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Journey", href: "/journey" },
-  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -32,7 +32,7 @@ export const journeyItems: JourneyItem[] = [
       "Built a fraud detection pipeline and an explainable diabetes risk estimation API with SHAP and FastAPI.",
     icon: "chart",
     tone: "paper",
-    link: { label: "See case studies", href: "/case-studies" },
+    link: { label: "See the projects", href: "/projects#catalogue" },
   },
   {
     label: "AI Product Building",
@@ -41,7 +41,7 @@ export const journeyItems: JourneyItem[] = [
       "Built a full-stack AI platform that compares resumes with job descriptions and returns structured feedback.",
     icon: "rocket",
     tone: "beige",
-    link: { label: "See the project", href: "/case-studies#ai-resume-analyzer" },
+    link: { label: "See the project", href: "/projects/ai-resume-analyzer" },
   },
   {
     label: "Current Focus",
