@@ -1,4 +1,5 @@
 import { FiArrowRight } from "react-icons/fi";
+import type { IconName } from "@/components/ui";
 import PinnedTimeline from "@/components/journey/PinnedTimeline";
 import { Accent, Badge, Button, Card, IconBox, Reveal, SectionHeading } from "@/components/ui";
 import { buildAreas } from "@/data/buildAreas";
@@ -7,6 +8,72 @@ import { experienceItems } from "@/data/experience";
 import { journeyItems } from "@/data/journey";
 import { principles } from "@/data/principles";
 import { siteConfig } from "@/data/site";
+
+/* ------------------------------------------------------------------ */
+/* My Approach — four connected steps under the hero                   */
+/* ------------------------------------------------------------------ */
+const approachSteps: { title: string; text: string; icon: IconName; tone: string }[] = [
+  { title: "Think", text: "Understand problems and identify opportunities.", icon: "bulb", tone: "bg-burgundy-soft/70" },
+  { title: "Engineer", text: "Design systems and plan practical solutions.", icon: "code", tone: "bg-mist/70" },
+  { title: "Build", text: "Develop applications, models and workflows.", icon: "layers", tone: "bg-burgundy-soft/70" },
+  { title: "Deploy", text: "Deliver, monitor and continuously improve.", icon: "rocket", tone: "bg-mist/70" },
+];
+
+function StepConnector() {
+  return (
+    <span aria-hidden="true" className="flex shrink-0 items-center justify-center py-1 lg:px-0.5 lg:py-0">
+      <span className="hidden h-px w-2 bg-burgundy/40 lg:block" />
+      <span className="flex h-8 w-8 rotate-90 items-center justify-center rounded-full border border-burgundy/60 bg-cream text-burgundy lg:rotate-0">
+        <FiArrowRight className="text-sm" />
+      </span>
+      <span className="hidden h-px w-2 bg-burgundy/40 lg:block" />
+    </span>
+  );
+}
+
+export function ApproachSteps() {
+  return (
+    <section aria-labelledby="approach-title" className="border-t border-line">
+      <div className="container-page py-10 sm:py-12">
+        <Reveal>
+          <SectionHeading
+            id="approach-title"
+            eyebrow="My Approach"
+            title="How I approach engineering"
+            intro={<p>From understanding a problem to delivering a working solution.</p>}
+          />
+
+          <ol className="mt-7 flex flex-col items-stretch lg:flex-row lg:items-center">
+            {approachSteps.map((step, index) => (
+              <li key={step.title} className="flex flex-col lg:flex-1 lg:flex-row lg:items-stretch">
+                <div className={`flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl px-4 py-4 lg:self-stretch ${step.tone}`}>
+                  <IconBox
+                    icon={step.icon}
+                    className="h-12 w-12 rounded-xl bg-paper text-burgundy"
+                    iconClassName="text-[1.35rem]"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="whitespace-nowrap font-serif text-lg font-medium text-navy xl:text-xl">
+                      {String(index + 1).padStart(2, "0")} · {step.title}
+                    </h3>
+                    <p className="mt-0.5 text-sm leading-5 text-ink">{step.text}</p>
+                  </div>
+                </div>
+                {index < approachSteps.length - 1 ? <StepConnector /> : null}
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-8 flex items-center gap-4 font-serif text-xl italic text-burgundy sm:text-2xl">
+            <span aria-hidden="true" className="h-px flex-1 bg-burgundy/40" />
+            {siteConfig.tagline}
+            <span aria-hidden="true" className="h-px flex-1 bg-burgundy/40" />
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* What I Build — editorial numbered list                              */

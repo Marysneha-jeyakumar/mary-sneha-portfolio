@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FiArrowRight, FiDownload, FiMapPin } from "react-icons/fi";
 import {
   ApproachSection,
+  ApproachSteps,
   EducationSection,
   ExperienceSection,
   JourneySection,
@@ -9,18 +10,8 @@ import {
 } from "@/components/home/HomeSections";
 import LegacyHashRedirect from "@/components/home/LegacyHashRedirect";
 import { Accent, Badge, Button, CtaBand, ctaPrimaryClasses, Eyebrow, Reveal } from "@/components/ui";
-import { certificationItems } from "@/data/education";
-import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
-import { skillCategories, technologyCount } from "@/data/skills";
 import NextPageNavigation from "@/components/layout/NextPageNavigation";
-
-const stats = [
-  { value: projects.length, label: "Case-study projects" },
-  { value: technologyCount, label: "Technologies" },
-  { value: skillCategories.length, label: "Technology areas" },
-  { value: certificationItems.length, label: "Certification" },
-];
 
 export default function HomePage() {
   return (
@@ -28,42 +19,37 @@ export default function HomePage() {
       <LegacyHashRedirect />
 
       {/* ===== Hero ===== */}
-      <section className="container-page grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:py-20">
+      <section className="container-page grid items-center gap-12 pb-14 pt-8 sm:pt-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:pb-16 lg:pt-8">
         <div className="min-w-0">
-          <Eyebrow>{siteConfig.role}</Eyebrow>
+          <Eyebrow>{siteConfig.headline}</Eyebrow>
 
-          <h1 className="mt-6 font-serif text-[2.7rem] font-medium leading-[1.03] tracking-[-0.025em] text-navy sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="mt-5 font-serif text-[2.7rem] font-medium leading-[1.03] tracking-[-0.025em] text-navy sm:text-6xl lg:text-[4.4rem]">
             Building practical <Accent>software</Accent>, <Accent>AI</Accent>{" "}
             &amp; <Accent>data</Accent> products
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-8 text-ink">
-            I&apos;m {siteConfig.name}. I design and build practical ML, data, and
-            AI systems from experimentation to deployment.
+          <p className="mt-6 max-w-[42rem] text-[1.05rem] leading-8 text-ink">
+            I&apos;m {siteConfig.fullName}, a third-year Data Science
+            undergraduate at SLIIT and an AI Systems Engineer Intern. I work
+            across software engineering, data, and applied AI—building
+            end-to-end solutions, integrate intelligent models into
+            applications, and turn technical experiments into reliable,
+            deployable products.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-5 font-serif text-2xl italic text-ink">{siteConfig.tagline}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/projects">
               Explore Projects <FiArrowRight aria-hidden="true" />
             </Button>
-            <Button href="/contact" variant="secondary">
+            <Button href={siteConfig.resume} variant="secondary" newTab className="!border-navy/70">
+              <FiDownload aria-hidden="true" /> Download CV
+            </Button>
+            <Button href="/contact" variant="secondary" className="!border-line-strong">
               Contact Me
             </Button>
           </div>
-
-          <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-line pt-7 sm:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col px-1 sm:px-5 ${index > 0 ? "sm:border-l sm:border-line" : "sm:pl-0"}`}
-              >
-                <dt className="text-sm text-ink-muted">{stat.label}</dt>
-                <dd className="order-first font-serif text-4xl font-medium text-burgundy">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         {/* Portrait */}
@@ -98,6 +84,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ApproachSteps />
       <WhatIBuild />
       <JourneySection />
       <ExperienceSection />

@@ -1,5 +1,9 @@
 export const siteConfig = {
   name: "Mary Sneha",
+  fullName: "Mary Sneha Jeyakumar",
+  /** Headline shown above the Home hero heading. */
+  headline: "AI Engineer & Product Builder",
+  tagline: "Think. Engineer. Build. Deploy.",
   monogram: "MS",
   title: "Mary Sneha | AI & Data Science Portfolio",
   description:
