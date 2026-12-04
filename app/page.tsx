@@ -37,8 +37,6 @@ export default function HomePage() {
             deployable products.
           </p>
 
-          <p className="mt-5 font-serif text-2xl italic text-ink">{siteConfig.tagline}</p>
-
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/projects">
               Explore Projects <FiArrowRight aria-hidden="true" />
