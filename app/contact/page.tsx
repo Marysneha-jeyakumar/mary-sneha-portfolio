@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { FiArrowUpRight, FiDownload } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import ContactForm from "@/components/contact/ContactForm";
 import { Accent, Button, Icon, PageHeader } from "@/components/ui";
 import { contactFacts, contactLinks } from "@/data/contact";
 import { siteConfig } from "@/data/site";
-import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -123,7 +122,15 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <NextPageNavigation current="/contact" />
+      <div className="container-page">
+        <Button href="/" className="group w-full sm:w-auto">
+          Back to Home
+          <FiArrowRight
+            aria-hidden="true"
+            className="text-lg transition-transform duration-300 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transform-none"
+          />
+        </Button>
+      </div>
     </>
   );
 }

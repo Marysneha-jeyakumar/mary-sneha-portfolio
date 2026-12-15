@@ -11,7 +11,6 @@ import {
 import LegacyHashRedirect from "@/components/home/LegacyHashRedirect";
 import { Accent, Badge, Button, CtaBand, ctaPrimaryClasses, Eyebrow, Reveal } from "@/components/ui";
 import { siteConfig } from "@/data/site";
-import NextPageNavigation from "@/components/layout/NextPageNavigation";
 
 export default function HomePage() {
   return (
@@ -112,8 +111,6 @@ export default function HomePage() {
           </CtaBand>
         </Reveal>
       </section>
-
-      <NextPageNavigation current="/" />
     </>
   );
 }

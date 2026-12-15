@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import DevWorkflow from "@/components/technology/DevWorkflow";
 import TechChain from "@/components/technology/TechChain";
-import { FiArrowRight } from "react-icons/fi";
 import {
   Accent,
   Badge,
-  Button,
   Card,
-  CtaBand,
-  ctaPrimaryClasses,
   IconBox,
   PageHeader,
   Reveal,
@@ -36,7 +32,6 @@ export default function TechnologyPage() {
       {/* ===== Introduction ===== */}
       <section className="container-page pb-6 pt-12 sm:pt-16">
         <PageHeader
-          eyebrow="Technology"
           size="xl"
           title={
             <>
@@ -123,7 +118,7 @@ export default function TechnologyPage() {
       </section>
 
       {/* ===== Development workflow ===== */}
-      <section className="container-page py-16" aria-labelledby="workflow-title">
+      <section className="container-page pt-16" aria-labelledby="workflow-title">
         <Reveal>
           <SectionHeading
             id="workflow-title"
@@ -143,24 +138,6 @@ export default function TechnologyPage() {
           <div className="mt-10">
             <DevWorkflow />
           </div>
-        </Reveal>
-      </section>
-
-      {/* ===== Call to action ===== */}
-      <section className="container-page pt-10">
-        <Reveal>
-          <CtaBand
-            title={
-              <>
-                Ready to See What I <em className="italic text-rose">Build</em>?
-              </>
-            }
-            text="Explore the projects and practical solutions I've developed using these technologies."
-          >
-            <Button href="/projects" className={ctaPrimaryClasses}>
-              Explore My Projects <FiArrowRight aria-hidden="true" />
-            </Button>
-          </CtaBand>
         </Reveal>
       </section>
 
