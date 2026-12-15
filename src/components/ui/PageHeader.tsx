@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
-  eyebrow: string;
+  eyebrow?: string;
   /** Use <Accent> inside the title for the italic burgundy word. */
   title: ReactNode;
   intro?: ReactNode;
@@ -58,9 +58,9 @@ export default function PageHeader({
 
   return (
     <div className={`${centered ? "mx-auto text-center" : ""} ${className}`}>
-      <Eyebrow align={align}>{eyebrow}</Eyebrow>
+      {eyebrow ? <Eyebrow align={align}>{eyebrow}</Eyebrow> : null}
       <Heading
-        className={`mt-5 font-serif font-medium tracking-[-0.02em] text-navy ${sizes[size]}`}
+        className={`${eyebrow ? "mt-5 " : ""}font-serif font-medium tracking-[-0.02em] text-navy ${sizes[size]}`}
       >
         {title}
       </Heading>
