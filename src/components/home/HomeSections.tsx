@@ -2,7 +2,8 @@ import { FiArrowRight } from "react-icons/fi";
 import type { IconName } from "@/components/ui";
 import PinnedTimeline from "@/components/journey/PinnedTimeline";
 import { Accent, Badge, Button, Card, IconBox, Reveal, SectionHeading } from "@/components/ui";
-import { buildAreas } from "@/data/buildAreas";
+import BuildMap from "@/components/home/BuildMap";
+import { buildIntro } from "@/data/buildAreas";
 import { certificationItems, educationItems } from "@/data/education";
 import { experienceItems } from "@/data/experience";
 import { journeyItems } from "@/data/journey";
@@ -80,11 +81,7 @@ export function ApproachSteps() {
 /* ------------------------------------------------------------------ */
 export function WhatIBuild() {
   return (
-    <section
-      id="build"
-      aria-labelledby="build-title"
-      className="container-page grid gap-10 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
-    >
+    <section id="build" aria-labelledby="build-title" className="container-page py-16">
       <Reveal>
         <SectionHeading
           id="build-title"
@@ -94,40 +91,12 @@ export function WhatIBuild() {
               Useful <Accent>AI/Data</Accent> products, end to end
             </>
           }
-          intro={
-            <>
-              <p>
-                I build end-to-end AI and data products that turn raw data into
-                practical, deployable solutions — combining data pipelines,
-                analytics, machine learning, APIs, and software engineering.
-              </p>
-              <p className="mt-4 text-ink-muted">
-                Every project is documented as a case study that explains what I
-                built and why I made each technical decision.
-              </p>
-            </>
-          }
+          intro={<p>{buildIntro}</p>}
         />
       </Reveal>
 
-      <Reveal delay={0.08}>
-        <ol className="border-t border-line">
-          {buildAreas.map((area, index) => (
-            <li
-              key={area.title}
-              className="group grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-1 border-b border-line py-5 sm:grid-cols-[3rem_auto_1fr] sm:items-center"
-            >
-              <span className="row-span-2 font-serif text-2xl italic text-burgundy sm:row-span-1">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <IconBox icon={area.icon} className="hidden h-11 w-11 sm:inline-flex" iconClassName="text-lg" />
-              <div className="min-w-0 sm:pl-1">
-                <h3 className="font-serif text-xl font-medium text-navy">{area.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-ink">{area.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <Reveal delay={0.08} className="mt-10 lg:mt-12">
+        <BuildMap />
       </Reveal>
     </section>
   );
