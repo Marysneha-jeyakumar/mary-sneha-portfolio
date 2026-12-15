@@ -24,7 +24,16 @@ import {
   FiTool,
   FiUser,
 } from "react-icons/fi";
-import { LuGraduationCap, LuLightbulb, LuRocket } from "react-icons/lu";
+import {
+  LuBox,
+  LuBrain,
+  LuChartColumn,
+  LuGraduationCap,
+  LuLaptop,
+  LuLightbulb,
+  LuRocket,
+  LuSparkles,
+} from "react-icons/lu";
 import { PiCertificate } from "react-icons/pi";
 import { SiDocker, SiFastapi, SiPostgresql, SiPython, SiReact } from "react-icons/si";
 import { TbCloudCog, TbNetwork, TbPuzzle } from "react-icons/tb";
@@ -59,6 +68,11 @@ export const iconMap = {
   target: FiTarget,
   bulb: LuLightbulb,
   rocket: LuRocket,
+  laptop: LuLaptop,
+  chartColumn: LuChartColumn,
+  brainOutline: LuBrain,
+  sparkles: LuSparkles,
+  box: LuBox,
   graduation: LuGraduationCap,
   award: FiAward,
   certificate: PiCertificate,
